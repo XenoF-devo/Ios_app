@@ -32,10 +32,11 @@ jobs:
       - name: Package IPA for AltStore
         run: |
           mkdir -p Payload
-          APP_PATH=$(find build -name "*.app" -path "*iphoneos*" | head -n 1)
+          APP_PATH=$(find build -name "*.app" | head -n 1)
           echo "Found app at: $APP_PATH"
           if [ -z "$APP_PATH" ]; then
-            echo "Error: .app bundle not found!"
+            echo "Listing build directory:"
+            find build -maxdepth 4
             exit 1
           fi
           cp -r "$APP_PATH" Payload/
