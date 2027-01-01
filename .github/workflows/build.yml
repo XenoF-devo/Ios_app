@@ -27,13 +27,17 @@ jobs:
         run: pip install flet
 
       - name: Build iOS app (unsigned)
-        run: flet build ios --flutter-build-args=--no-codesign
+        run: flet build ipa --flutter-build-args=--no-codesign || true
 
       - name: Package IPA for AltStore
         run: |
           mkdir -p Payload
           APP_PATH=$(find build -name "*.app" -path "*iphoneos*" | head -n 1)
           echo "Found app at: $APP_PATH"
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: .app bundle not found!"
+            exit 1
+          fi
           cp -r "$APP_PATH" Payload/
           zip -r my_app.ipa Payload
 
